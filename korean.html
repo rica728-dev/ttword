@@ -7,13 +7,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>태태스터디 · 한글</title>
   <script>
-    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzUMv2HA8NE7vZ3rPkFAlAhAt2G_bW8ENrbsU3VW-uUZjIESkOd51lKyDVcCbiahr9ASA/exec';
+    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzkncx73c5M0nkaor4AGEJyQzdYxufXxz5DynBj19ucxb0qupYfafihTnD42Msb6rwAKA/exec';
     window.SINGLE_USER_NAME='태태';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="KoreanStyle.css?v=20261210-1">
+  <link rel="stylesheet" href="KoreanStyle.css?v=20261210-2">
 </head>
 <body>
   <main class="korean-app">
@@ -22,8 +22,30 @@
       <section id="planCard" class="plan-card"><div><small>🎯 이번 시험 준비</small><strong id="planDays">불러오는 중</strong></div><h2 id="planName">학습 계획을 확인하고 있어요</h2><p id="planRange">잠시만 기다려 주세요.</p></section>
       <section class="lesson-card"><label for="lessonSelect">연습할 차시</label><select id="lessonSelect" disabled><option>불러오는 중...</option></select></section>
       <section class="progress-card"><div><span>오늘 읽은 문장</span><strong id="todayProgress">0문장</strong></div><div class="progress-track"><span id="progressBar"></span></div></section>
-      <button id="startReadingBtn" class="menu-card" disabled><span>📖</span><span><strong>문장 익히기</strong><small>듣고, 보고, 소리 내어 읽어요</small></span></button>
+      <div class="mode-grid" aria-label="한글 학습 방법">
+        <button id="startReadingBtn" class="menu-card" data-mode="reading" disabled><span>📖</span><strong>문장 익히기</strong></button>
+        <button class="menu-card" data-mode="choice" disabled><span>⭕</span><strong>맞춤법 고르기</strong></button>
+        <button class="menu-card" data-mode="fix" disabled><span>✏️</span><strong>틀린 곳 고치기</strong></button>
+        <button class="menu-card" data-mode="dictation" disabled><span>🎧</span><strong>받아쓰기</strong></button>
+        <button class="menu-card exam" data-mode="exam" disabled><span>🏁</span><strong>실전 시험</strong></button>
+        <button id="wrongModeBtn" class="menu-card wrong" data-mode="wrong" disabled><span>🔁</span><strong>틀린 문장 <b id="wrongCount">0</b></strong></button>
+      </div>
       <p id="homeStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="practiceScreen" class="screen">
+      <div class="reading-top"><button id="practiceHomeBtn" type="button">그만하기</button><strong id="practiceProgress">1 / 10</strong></div>
+      <div class="mode-title"><span id="practiceModeIcon">⭕</span><div><small>한글 연습</small><h2 id="practiceModeTitle">맞춤법 고르기</h2></div></div>
+      <article class="question-card">
+        <span id="practiceNumber" class="sentence-number"></span>
+        <button id="practiceListenBtn" class="sound-only" type="button">🔊 문장 듣기</button>
+        <p id="questionPrompt" class="question-prompt"></p>
+        <div id="choiceArea" class="choice-area"></div>
+        <label id="answerLabel" class="answer-box">정답 입력<input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+        <p id="answerFeedback" class="answer-feedback" aria-live="polite"></p>
+      </article>
+      <button id="submitAnswerBtn" class="primary-action" type="button">정답 확인</button>
+      <button id="nextQuestionBtn" class="primary-action" type="button" hidden>다음 문제</button>
     </section>
 
     <section id="readingScreen" class="screen">
@@ -38,9 +60,9 @@
       <div class="reading-actions"><button id="listenAgainBtn" class="secondary" type="button">한 번 더 듣기</button><button id="readDoneBtn" type="button" disabled>읽었어요</button></div>
     </section>
 
-    <section id="completeScreen" class="screen complete-screen"><div>🎉</div><h1>문장 익히기 완료!</h1><p id="completeText"></p><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
+    <section id="completeScreen" class="screen complete-screen"><div id="completeIcon">🎉</div><h1 id="completeTitle">학습 완료!</h1><p id="completeText"></p><button id="completeWrongBtn" type="button" hidden>틀린 문장 다시 풀기</button><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="KoreanScript.js?v=20261210-1"></script>
+  <script src="KoreanScript.js?v=20261210-2"></script>
 </body>
 </html>
