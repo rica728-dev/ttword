@@ -110,6 +110,7 @@
 
   let allWords = [];
   let selectedWords = [];
+  let selectedSentences = [];
   let selectedLesson = '전체';
   let userName = window.SINGLE_USER_NAME || '태태';
 
@@ -505,20 +506,19 @@
   }
 
   function openQuizSetting() {
-  if (!requireUserName()) return;
-
-  loadSelectedWords(function() {
+    if (!requireUserName()) return;
+    selectedLesson = lessonSelect.value;
+    if (!selectedLesson || selectedLesson === '불러오는 중...') {
+      alert('학습 차시를 먼저 불러와주세요.');
+      return;
+    }
     stopStudy();
-
     quizTypeButtons.forEach(function(btn) {
       btn.classList.remove('active');
     });
-
     selectedQuizType = '';
-
     showScreen('quizSetting');
-  });
-}
+  }
 
 
 
@@ -571,6 +571,53 @@
 
     showScreen('quiz');
     showQuiz();
+  }
+
+  function loadSelectedSentences(callback) {
+    selectedLesson = lessonSelect.value;
+    if (!selectedLesson || selectedLesson === '불러오는 중...') {
+      alert('학습 차시를 먼저 불러와주세요.');
+      return;
+    }
+
+    const planSelection = selectedLesson === '__PLAN__';
+    const runner = google.script.run
+      .withSuccessHandler(function(data) {
+        selectedSentences = planSelection
+          ? (data || []).filter(function(sentence) { return activePlanLessons.includes(sentence.lesson); })
+          : (data || []);
+        if (planSelection) selectedLesson = activePlanLessons.join(', ');
+        if (!selectedSentences.length) {
+          alert('선택한 차시에 사용할 문장이 없습니다. sentences 시트를 확인해주세요.');
+          return;
+        }
+        callback();
+      })
+      .withFailureHandler(function(error) { alert(error.message); });
+
+    if (planSelection) runner.getSentences();
+    else runner.getSentencesByLesson(selectedLesson);
+  }
+
+  function startSentenceQuiz() {
+    loadSelectedSentences(function() {
+      quizList = [];
+      quizIndex = 0;
+      totalAttempts = 0;
+      correctCount = 0;
+      wrongNotes = [];
+
+      const pool = selectedSentences.slice();
+      shuffleArray(pool);
+      pool.slice(0, 10).forEach(function(sentence) {
+        quizList.push({
+          type: Math.random() < 0.5 ? 'korean-to-english-sentence' : 'sound-to-korean-sentence',
+          sentence
+        });
+      });
+      showScreen('quiz');
+      showQuiz();
+    });
   }
 
   function startRainGame() {
@@ -727,6 +774,23 @@
     quizProgress.textContent =
       `${quizIndex + 1} / ${quizList.length}`;
 
+    if (currentQuiz.type === 'korean-to-english-sentence') {
+      quizType.textContent = '한글 보고 영어 문장 만들기';
+      quizQuestion.textContent = currentQuiz.sentence.korean;
+      replayBtn.classList.add('hidden');
+      makeSentenceBlockQuiz(currentQuiz.sentence.englishBlocks, currentQuiz.sentence.english);
+      return;
+    }
+
+    if (currentQuiz.type === 'sound-to-korean-sentence') {
+      quizType.textContent = '영어 듣고 한글 문장 만들기';
+      quizQuestion.textContent = '소리를 듣고 문장을 만들어요';
+      replayBtn.classList.remove('hidden');
+      speakEnglish(currentQuiz.sentence.english);
+      makeSentenceBlockQuiz(currentQuiz.sentence.koreanBlocks, currentQuiz.sentence.korean);
+      return;
+    }
+
     if (currentQuiz.type === 'sound-to-spelling') {
       quizType.textContent = '듣고 맞추기';
       quizQuestion.textContent = '소리를 듣고 맞추기';
@@ -765,6 +829,63 @@
       replayBtn.classList.remove('hidden');
       makeWordBlockQuiz(item.english);
     }
+  }
+
+  function makeSentenceBlockQuiz(correctBlocks, displayAnswer) {
+    const blocks = correctBlocks.map(function(text, index) {
+      return { id: `sentence-${quizIndex}-${index}`, text };
+    });
+    shuffleArray(blocks);
+
+    const help = document.createElement('p');
+    help.className = 'sentence-help';
+    help.textContent = '단어를 순서대로 눌러 문장을 완성해요. 선택한 단어를 다시 누르면 돌아가요.';
+    const answerArea = document.createElement('div');
+    answerArea.className = 'sentence-answer-area';
+    answerArea.setAttribute('aria-label', '완성한 문장');
+    const sourceArea = document.createElement('div');
+    sourceArea.className = 'sentence-source-area';
+    sourceArea.setAttribute('aria-label', '사용할 문장 블록');
+
+    blocks.forEach(function(block) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sentence-block';
+      button.textContent = block.text;
+      button.dataset.blockId = block.id;
+      button.addEventListener('click', function() {
+        const movingToAnswer = button.parentNode === sourceArea;
+        (movingToAnswer ? answerArea : sourceArea).appendChild(button);
+        if (sourceArea.children.length === 0) {
+          const selected = [...answerArea.querySelectorAll('.sentence-block')]
+            .map(function(node) { return node.textContent; });
+          checkSentenceAnswer(selected, correctBlocks, displayAnswer);
+        }
+      });
+      sourceArea.appendChild(button);
+    });
+
+    choiceList.appendChild(help);
+    choiceList.appendChild(answerArea);
+    choiceList.appendChild(sourceArea);
+  }
+
+  function checkSentenceAnswer(selectedBlocks, correctBlocks, displayAnswer) {
+    totalAttempts++;
+    disableChoices();
+    const isCorrect = selectedBlocks.length === correctBlocks.length &&
+      selectedBlocks.every(function(block, index) {
+        return normalize(block) === normalize(correctBlocks[index]);
+      });
+    if (isCorrect) {
+      correctCount++;
+      resultBox.textContent = '정답이에요! 잘했어요 🎉';
+      resultBox.classList.add('correct');
+    } else {
+      resultBox.textContent = `아쉬워요. 정답은 ${displayAnswer}예요.`;
+      resultBox.classList.add('wrong');
+    }
+    setTimeout(nextQuiz, 1200);
   }
 
   function makeWordBlockQuiz(english) {
@@ -905,9 +1026,9 @@
       resultBox.textContent = `아쉬워요. 정답은 ${correctAnswer}예요.`;
       resultBox.classList.add('wrong');
 
-      wrongNotes.push({
-        id: currentQuiz.word.id
-      });
+      if (currentQuiz.word) {
+        wrongNotes.push({ id: currentQuiz.word.id });
+      }
     }
 
     setTimeout(function() {
@@ -916,7 +1037,7 @@
   }
 
   function disableChoices() {
-    const buttons = document.querySelectorAll('.choice-btn, .letter-block');
+    const buttons = document.querySelectorAll('.choice-btn, .letter-block, .sentence-block');
 
     buttons.forEach(function(button) {
       button.disabled = true;
@@ -968,7 +1089,9 @@
         isTestMode,
         accuracy,
         wrongWords: wrongNotes,
-        correctWordIds: selectedQuizType === 'rain-game'
+        correctWordIds: selectedQuizType === 'sentence-building'
+          ? []
+          : selectedQuizType === 'rain-game'
           ? rainCorrectWordIds
           : quizList.map(function(quiz) { return quiz.word.id; })
             .filter(function(id) { return !wrongNotes.some(function(item) { return Number(item.id) === Number(id); }); })
@@ -1199,7 +1322,8 @@
 
   function replaySound() {
     if (!currentQuiz) return;
-    speakEnglish(currentQuiz.word.english);
+    if (currentQuiz.sentence) speakEnglish(currentQuiz.sentence.english);
+    else if (currentQuiz.word) speakEnglish(currentQuiz.word.english);
   }
 
   let installedVoices = [];
@@ -1390,8 +1514,14 @@ function speakStudyWord(item) {
     button.classList.add('active');
     selectedQuizType = button.dataset.type;
 
-    if (selectedQuizType === 'rain-game') startRainGame();
-    else startQuiz();
+    if (selectedQuizType === 'sentence-building') {
+      startSentenceQuiz();
+      return;
+    }
+    loadSelectedWords(function() {
+      if (selectedQuizType === 'rain-game') startRainGame();
+      else startQuiz();
+    });
   });
 });
 </script>
