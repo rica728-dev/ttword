@@ -7,13 +7,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>태태스터디 · 한글</title>
   <script>
-    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzkncx73c5M0nkaor4AGEJyQzdYxufXxz5DynBj19ucxb0qupYfafihTnD42Msb6rwAKA/exec';
+    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzj1X11zer5_R6xQtY6G6RoskvM7COsXpXoh5KefYJshYWV_ca465kMN1h5KAFaN5Jk7w/exec';
     window.SINGLE_USER_NAME='태태';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="KoreanStyle.css?v=20261210-2">
+  <link rel="stylesheet" href="KoreanStyle.css?v=20261210-5">
 </head>
 <body>
   <main class="korean-app">
@@ -25,19 +25,38 @@
       <div class="mode-grid" aria-label="한글 학습 방법">
         <button id="startReadingBtn" class="menu-card" data-mode="reading" disabled><span>📖</span><strong>문장 익히기</strong></button>
         <button class="menu-card" data-mode="choice" disabled><span>⭕</span><strong>맞춤법 고르기</strong></button>
-        <button class="menu-card" data-mode="fix" disabled><span>✏️</span><strong>틀린 곳 고치기</strong></button>
-        <button class="menu-card" data-mode="dictation" disabled><span>🎧</span><strong>받아쓰기</strong></button>
+        <button class="menu-card" data-mode="fix" disabled><span>🧩</span><strong>소리 듣고 빈칸 맞추기</strong></button>
         <button class="menu-card exam" data-mode="exam" disabled><span>🏁</span><strong>실전 시험</strong></button>
         <button id="wrongModeBtn" class="menu-card wrong" data-mode="wrong" disabled><span>🔁</span><strong>틀린 문장 <b id="wrongCount">0</b></strong></button>
       </div>
       <p id="homeStatus" class="status" aria-live="polite"></p>
     </section>
 
+    <section id="examStartScreen" class="screen exam-start-screen">
+      <button id="examStartHomeBtn" class="exam-close" type="button">한글 홈으로</button>
+      <div class="exam-start-icon">🏁</div>
+      <h1>실전시험 준비됐나요?</h1>
+      <div class="exam-rules">
+        <p><strong>1.</strong> 공책과 연필을 준비해요.</p>
+        <p><strong>2.</strong> 소리를 듣고 문장을 써요.</p>
+        <p><strong>3.</strong> 모두 푼 뒤 직접 채점해요.</p>
+      </div>
+      <p id="examQuestionCount" class="exam-count"></p>
+      <button id="beginExamBtn" class="primary-action" type="button">시험 시작</button>
+    </section>
+
+    <section id="examReviewScreen" class="screen">
+      <div class="reading-top"><button id="reviewHomeBtn" type="button">나중에 하기</button><strong>정답 확인</strong></div>
+      <div class="review-heading"><span>📝</span><div><h2>내가 쓴 답을 채점해요</h2><p>공책과 정답을 비교하고 하나씩 눌러 주세요.</p></div></div>
+      <div id="examAnswerList" class="exam-answer-list"></div>
+      <div class="review-score"><span>채점한 문제</span><strong id="reviewProgress">0 / 10</strong></div>
+      <button id="saveExamGradeBtn" class="primary-action" type="button" disabled>채점 완료</button>
+    </section>
+
     <section id="practiceScreen" class="screen">
       <div class="reading-top"><button id="practiceHomeBtn" type="button">그만하기</button><strong id="practiceProgress">1 / 10</strong></div>
       <div class="mode-title"><span id="practiceModeIcon">⭕</span><div><small>한글 연습</small><h2 id="practiceModeTitle">맞춤법 고르기</h2></div></div>
       <article class="question-card">
-        <span id="practiceNumber" class="sentence-number"></span>
         <button id="practiceListenBtn" class="sound-only" type="button">🔊 문장 듣기</button>
         <p id="questionPrompt" class="question-prompt"></p>
         <div id="choiceArea" class="choice-area"></div>
@@ -63,6 +82,6 @@
     <section id="completeScreen" class="screen complete-screen"><div id="completeIcon">🎉</div><h1 id="completeTitle">학습 완료!</h1><p id="completeText"></p><button id="completeWrongBtn" type="button" hidden>틀린 문장 다시 풀기</button><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="KoreanScript.js?v=20261210-2"></script>
+  <script src="KoreanScript.js?v=20261210-7"></script>
 </body>
 </html>
