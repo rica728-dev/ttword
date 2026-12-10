@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff4d6">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>태태스터디 · 한글</title>
+  <script>
+    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbxXa7uUxMbzBXfnYrFggVX9WtR-e4U9_p0WXR-delSNdcaqv2epwh4A0YGnnEI-RdCkbg/exec';
+    window.SINGLE_USER_NAME='태태';
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="KoreanStyle.css?v=20261210-1">
+</head>
+<body>
+  <main class="korean-app">
+    <section id="homeScreen" class="screen active">
+      <header class="hero"><a class="home-link" href="index.html">홈</a><div class="mascot">가</div><div><p>보고, 듣고, 소리 내어 읽어요</p><h1>한글 받아쓰기</h1></div></header>
+      <section id="planCard" class="plan-card"><div><small>🎯 이번 시험 준비</small><strong id="planDays">불러오는 중</strong></div><h2 id="planName">학습 계획을 확인하고 있어요</h2><p id="planRange">잠시만 기다려 주세요.</p></section>
+      <section class="lesson-card"><label for="lessonSelect">연습할 차시</label><select id="lessonSelect" disabled><option>불러오는 중...</option></select></section>
+      <section class="progress-card"><div><span>오늘 읽은 문장</span><strong id="todayProgress">0문장</strong></div><div class="progress-track"><span id="progressBar"></span></div></section>
+      <button id="startReadingBtn" class="menu-card" disabled><span>📖</span><span><strong>문장 익히기</strong><small>듣고, 보고, 소리 내어 읽어요</small></span></button>
+      <p id="homeStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="readingScreen" class="screen">
+      <div class="reading-top"><button id="readingHomeBtn" type="button">그만하기</button><strong id="readingProgress">1 / 10</strong></div>
+      <article class="sentence-card">
+        <span id="sentenceNumber" class="sentence-number"></span>
+        <p id="sentenceText" class="sentence-text"></p>
+        <button id="listenBtn" class="listen-btn" type="button">🔊 들어보기</button>
+      </article>
+      <section id="focusCard" class="focus-card"><small>오늘의 맞춤법</small><strong id="focusText"></strong><p id="explanationText"></p></section>
+      <div id="readingGuide" class="reading-guide" aria-live="polite">먼저 문장을 들어 보세요.</div>
+      <div class="reading-actions"><button id="listenAgainBtn" class="secondary" type="button">한 번 더 듣기</button><button id="readDoneBtn" type="button" disabled>읽었어요</button></div>
+    </section>
+
+    <section id="completeScreen" class="screen complete-screen"><div>🎉</div><h1>문장 익히기 완료!</h1><p id="completeText"></p><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="KoreanScript.js?v=20261210-1"></script>
+</body>
+</html>
