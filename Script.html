@@ -61,6 +61,15 @@
       );
     }
 
+    if (['getAdminMinuteRequestsSecure','adminProcessMinuteRequestEnhanced'].includes(action)) {
+      return fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        body: JSON.stringify({action, args})
+      }).then(response => response.json()).then(data => {
+        if (!data.ok) throw new Error(data.error || '관리자 요청에 실패했습니다.');
+        return data.result;
+      });
+    }
     return new Promise(function(resolve, reject) {
       const callbackName =
         `gasCallback_${Date.now()}_${Math.random().toString(36).slice(2)}`;
@@ -143,7 +152,6 @@
   const userNameInput = document.getElementById('userNameInput');
   const minuteSummary = document.getElementById('minuteSummary');
   const minuteMenuBtn = document.getElementById('minuteMenuBtn');
-  const adminMenuBtn = document.getElementById('adminMenuBtn');
 
   const lessonSelect = document.getElementById('lessonSelect');
   const lessonRetryBtn = document.getElementById('lessonRetryBtn');
@@ -1287,7 +1295,21 @@
     return 'pending';
   }
 
+  let adminAttempt = 0;
+  function lockAdmin() {
+    adminAttempt++;
+    const panel = document.getElementById('adminMaterials');
+    panel.hidden = true;
+    panel.style.display = 'none';
+    document.getElementById('materialRegister').removeAttribute('href');
+    adminRequestList.replaceChildren();
+    adminStatusText.textContent = '관리자 비밀번호를 입력해 주세요.';
+  }
+  adminPasswordInput.addEventListener('input', lockAdmin);
+
   function loadAdminRequests() {
+    lockAdmin();
+    const attempt = adminAttempt;
     const password = adminPasswordInput.value.trim();
 
     if (!password) {
@@ -1296,7 +1318,14 @@
     }
 
     google.script.run
-      .withSuccessHandler(renderAdminRequests)
+      .withSuccessHandler(function(requests) {
+        if (attempt !== adminAttempt || !adminScreen.classList.contains('active')) return;
+        const panel = document.getElementById('adminMaterials');
+        document.getElementById('materialRegister').href = GAS_WEB_APP_URL + '?page=register';
+        panel.hidden = false;
+        panel.style.display = '';
+        renderAdminRequests(requests);
+      })
       .withFailureHandler(function(error) {
         alert(error.message);
       })
@@ -1451,6 +1480,10 @@ function speakStudyWord(item) {
   }
 
   function showScreen(name) {
+    if (name !== 'admin' && adminScreen.classList.contains('active')) {
+      lockAdmin();
+      adminPasswordInput.value = '';
+    }
     startScreen.classList.remove('active');
     studyScreen.classList.remove('active');
     quizSettingScreen.classList.remove('active');
@@ -1491,11 +1524,6 @@ function speakStudyWord(item) {
   wrongNoteBtn.addEventListener('click', openWrongNote);
   if (lessonRetryBtn) lessonRetryBtn.addEventListener('click', loadInitialData);
   minuteMenuBtn.addEventListener('click', openMinuteScreen);
-  adminMenuBtn.addEventListener('click', function() {
-    adminStatusText.textContent = '비밀번호를 입력해주세요.';
-    adminRequestList.innerHTML = '';
-    showScreen('admin');
-  });
 
   studyHomeBtn.addEventListener('click', function() {
     stopStudy();
