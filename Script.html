@@ -128,7 +128,7 @@
   let activePlanLessons = [];
   const isTestMode = new URLSearchParams(window.location.search).get('test') === '1';
   const initialScreen = new URLSearchParams(window.location.search).get('screen');
-  const STARTUP_CACHE_KEY = 'ttwordStartupCacheV2';
+  const STARTUP_CACHE_KEY = 'ttwordStartupCacheV3-' + new Date().toLocaleDateString();
 
   const startScreen = document.getElementById('startScreen');
   const studyScreen = document.getElementById('studyScreen');
@@ -232,6 +232,8 @@
     try {
       const cached = JSON.parse(localStorage.getItem(STARTUP_CACHE_KEY) || 'null');
       if (cached) renderInitialData(cached);
+      const snapshot = JSON.parse(sessionStorage.getItem('tt-dashboard') || 'null');
+      if (snapshot && snapshot.day === new Date().toLocaleDateString()) renderInitialData(snapshot.data);
     } catch (error) {}
     loadInitialData();
     if (initialScreen === 'minute') {
@@ -262,7 +264,7 @@
     if (data.lessons && data.lessons.length) loadLessons(data.lessons);
     if (data.summary) renderMinuteSummary(data.summary);
     activePlanLessons = data.plan && data.plan.active ? (data.plan.lessons || []) : [];
-    if (data.plan) renderPlanSummary(data.plan);
+    renderPlanSummary(data.plan);
     if (data.attendance) renderAttendance(data.attendance);
     applyActivePlanSelection();
     lessonSelect.disabled = false;
@@ -311,7 +313,8 @@
 
   function renderPlanSummary(plan) {
     const card = document.getElementById('studyPlanCard');
-    if (!card || !plan || !plan.active) return;
+    if (!card) return;
+    if (!plan || !plan.active) { card.classList.add('hidden'); return; }
     card.classList.remove('hidden');
     card.classList.remove('loading-card');
     document.getElementById('planName').textContent = plan.planName || '이번 시험 준비';
@@ -425,6 +428,7 @@
         selectedWords = selectedLesson === '__PLAN__'
           ? (data || []).filter(function(word) { return activePlanLessons.includes(word.lesson); })
           : (data || []);
+        shuffleArray(selectedWords);
         allWords = selectedWords;
         if (selectedLesson === '__PLAN__') selectedLesson = activePlanLessons.join(', ');
 
@@ -450,8 +454,11 @@
       resumeBtn.classList.add('hidden');
 
       showScreen('study');
-      showStudyWord();
       startAutoStudy();
+      isPaused = true;
+      pauseBtn.classList.add("hidden");
+      resumeBtn.classList.remove("hidden");
+      showStudyWord();
     });
   }
 
@@ -531,14 +538,14 @@
   correctCount = 0;
   wrongNotes = [];
 
-    const maxCount = Math.ceil(selectedWords.length * 1.2);
+    const maxCount = selectedQuizType === "exam" ? selectedWords.length : Math.min(5, selectedWords.length);
     const baseWords = [...selectedWords];
     shuffleArray(baseWords);
 
     for (let i = 0; i < maxCount; i++) {
       const word = baseWords[i % baseWords.length];
 
-      let type = selectedQuizType;
+      let type = selectedQuizType === 'exam' ? 'meaning-to-spelling' : selectedQuizType;
 
       if (type === 'random') {
         const types = [
@@ -676,7 +683,7 @@
       const item = {
         button,
         y: -55 - index * 70,
-        speed: 48 + rainRound * 4 + index * 2,
+        speed: (48 + rainRound * 4 + index * 2) * (document.getElementById("slowRain").checked ? 0.6 : 1),
         correct: Number(word.id) === Number(current.id)
       };
       button.addEventListener('click', function() { hitRainWord(item, current); });
@@ -1015,6 +1022,15 @@
   }
 
   function checkChoice(userAnswer, correctAnswer) {
+    if (selectedQuizType === 'exam') {
+      disableChoices();
+      totalAttempts++;
+      currentQuiz.response = userAnswer;
+      if (normalize(userAnswer) === normalize(correctAnswer)) correctCount++;
+      else wrongNotes.push({id: currentQuiz.word.id});
+      nextQuiz();
+      return;
+    }
     totalAttempts++;
     disableChoices();
 
@@ -1064,6 +1080,41 @@
       ? `테스트 모드 · 정답률 ${accuracy}% · 기록하지 않아요.`
       : `정답률 ${accuracy}% · 결과 저장 중...`;
     showScreen('result');
+    document.getElementById('retryMissedWords')?.remove();
+    const missed = [...new Map(quizList.filter(q => q.word && wrongNotes.some(w => w.id === q.word.id)).map(q => [q.word.id,q.word])).values()];
+    if (missed.length && ['exam','review','random','word-meaning-random','sound-to-spelling','missing-letter','word-block'].includes(selectedQuizType)) {
+      const retry = document.createElement('button');
+      retry.id = 'retryMissedWords';
+      retry.textContent = '이번에 틀린 단어 다시 풀기';
+      retry.onclick = function() {
+        selectedQuizType = 'review';
+        shuffleArray(missed);
+        quizList = missed.map(word => ({word,type:'meaning-to-spelling'}));
+        quizIndex = totalAttempts = correctCount = 0;
+        wrongNotes = [];
+        showScreen('quiz');
+        showQuiz();
+      };
+      finalResultText.after(retry);
+    }
+    const oldReview = document.getElementById('englishExamReview');
+    if (oldReview) oldReview.remove();
+    if (selectedQuizType === 'exam') {
+      const list = document.createElement('ol');
+      list.id = 'englishExamReview';
+      for (const question of quizList) {
+        const row = document.createElement('li');
+        row.textContent = question.word.korean + ' · ' + question.word.english +
+          (question.response === question.word.english ? ' ✓' : ' (내 답: ' + question.response + ')');
+        list.appendChild(row);
+      }
+      finalResultText.after(list);
+    }
+
+    if (selectedQuizType === 'review') {
+      finalResultText.textContent = '오답 복습 완료 · ' + accuracy + '점';
+      return;
+    }
 
     google.script.run
       .withSuccessHandler(function(summary) {
@@ -1390,9 +1441,13 @@ function speakStudyWord(item) {
   }
 
   function shuffleArray(array) {
-    array.sort(function() {
-      return Math.random() - 0.5;
-    });
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = array[i];
+      array[i] = array[j];
+      array[j] = temp;
+    }
+    return array;
   }
 
   function showScreen(name) {
@@ -1427,6 +1482,10 @@ function speakStudyWord(item) {
     }
   });
 
+  document.getElementById('studyNextBtn').onclick = function() {
+    studyIndex = (studyIndex + 1) % selectedWords.length;
+    showStudyWord();
+  };
   studyBtn.addEventListener('click', startStudy);
   quizMenuBtn.addEventListener('click', openQuizSetting);
   wrongNoteBtn.addEventListener('click', openWrongNote);
@@ -1514,6 +1573,7 @@ function speakStudyWord(item) {
     button.classList.add('active');
     selectedQuizType = button.dataset.type;
 
+    if (selectedQuizType === 'exam' && !confirm('뜻을 보고 영어 단어를 골라요. 정답은 마지막에 확인해요. 시험을 시작할까요?')) return;
     if (selectedQuizType === 'sentence-building') {
       startSentenceQuiz();
       return;

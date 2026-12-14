@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{font:1rem/1.6 system-ui;max-width:36rem;margin:auto;padding:1rem;color:#292642}label{display:block;margin-top:.8rem}input,textarea,select,button{box-sizing:border-box;font:inherit;padding:.6rem;width:100%}button{margin-top:.7rem}output{display:block;margin-top:.6rem}
+</style></head><body><h1>학습 자료 등록</h1><form id="form">
+<label>관리자 비밀번호<input type="password" id="pw" required></label>
+<label>과목<select id="subject"><option value="english">영어</option><option value="korean">한글</option></select></label>
+<label>등록할 내용<select id="kind"><option value="material">학습 자료</option><option value="plan">시험 일정</option></select></label>
+<label>차시<input id="lesson" required placeholder="예: 4-1 또는 9급"></label>
+<label><span id="guide"></span><textarea id="rows" required rows="6"></textarea></label>
+<button>등록 내용 확인</button><button id="save" type="button" disabled>시트에 등록</button></form><output id="status" aria-live="polite"></output>
+<script>
+const el=id=>document.getElementById(id), form=el('form');
+function update(){el('save').disabled=true;el('status').textContent='';el('guide').textContent=el('kind').value==='plan'?'한 줄에 일정 하나 · 예: 12월 3주 | 20261215 | 20261221 | 70':el('subject').value==='english'?'한 줄에 단어 하나 · 예: sky | 하늘 (탭으로도 구분 가능)':'한 줄에 받아쓰기 단어나 문장 하나';}
+form.oninput=update;update();
+function run(save){
+const args=['pw','subject','kind','lesson','rows'].map(id=>el(id).value);
+for(const control of form.elements)control.disabled=true;
+el('status').textContent='확인 중…';
+function done(text,ready){for(const control of form.elements)control.disabled=false;el('save').disabled=!ready;el('status').textContent=text;}
+google.script.run.withSuccessHandler(msg=>done(msg,!save)).withFailureHandler(err=>done(err.message,false)).registerStudyRows(...args,save);
+}
+form.onsubmit=e=>{e.preventDefault();run(false)};el('save').onclick=()=>run(true);
+</script></body></html>

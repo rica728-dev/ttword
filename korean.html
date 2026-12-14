@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>태태스터디 · 한글</title>
   <script>
-    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzj1X11zer5_R6xQtY6G6RoskvM7COsXpXoh5KefYJshYWV_ca465kMN1h5KAFaN5Jk7w/exec';
+    window.GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbw7UDQYh1EORiOzDsC3W4NsObZF-wlaNGrvsV4AGl1PPR-guMvVdaC6buMVhaB51hjgGw/exec';
     window.SINGLE_USER_NAME='태태';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,13 +41,14 @@
         <p><strong>2.</strong> 소리를 듣고 문장을 써요.</p>
         <p><strong>3.</strong> 모두 푼 뒤 직접 채점해요.</p>
       </div>
+      <p>50점 이상이면 오늘 출석이에요.</p>
       <p id="examQuestionCount" class="exam-count"></p>
       <button id="beginExamBtn" class="primary-action" type="button">시험 시작</button>
     </section>
 
     <section id="examReviewScreen" class="screen">
       <div class="reading-top"><button id="reviewHomeBtn" type="button">나중에 하기</button><strong>정답 확인</strong></div>
-      <div class="review-heading"><span>📝</span><div><h2>내가 쓴 답을 채점해요</h2><p>공책과 정답을 비교하고 하나씩 눌러 주세요.</p></div></div>
+      <div class="review-heading"><span>📝</span><div><h2>내가 쓴 답을 채점해요</h2><p>받침과 띄어쓰기도 살펴보고 눌러요.</p></div></div>
       <div id="examAnswerList" class="exam-answer-list"></div>
       <div class="review-score"><span>채점한 문제</span><strong id="reviewProgress">0 / 10</strong></div>
       <button id="saveExamGradeBtn" class="primary-action" type="button" disabled>채점 완료</button>
@@ -70,7 +71,6 @@
     <section id="readingScreen" class="screen">
       <div class="reading-top"><button id="readingHomeBtn" type="button">그만하기</button><strong id="readingProgress">1 / 10</strong></div>
       <article class="sentence-card">
-        <span id="sentenceNumber" class="sentence-number"></span>
         <p id="sentenceText" class="sentence-text"></p>
         <button id="listenBtn" class="listen-btn" type="button">🔊 들어보기</button>
       </article>
@@ -82,6 +82,6 @@
     <section id="completeScreen" class="screen complete-screen"><div id="completeIcon">🎉</div><h1 id="completeTitle">학습 완료!</h1><p id="completeText"></p><button id="completeWrongBtn" type="button" hidden>틀린 문장 다시 풀기</button><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="KoreanScript.js?v=20261210-7"></script>
+  <script src="KoreanScript.js?v=20261211-reading"></script>
 </body>
 </html>

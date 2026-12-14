@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>태태스터디 · 감사일기</title>
   <script>
-    window.GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzj1X11zer5_R6xQtY6G6RoskvM7COsXpXoh5KefYJshYWV_ca465kMN1h5KAFaN5Jk7w/exec';
+    window.GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw7UDQYh1EORiOzDsC3W4NsObZF-wlaNGrvsV4AGl1PPR-guMvVdaC6buMVhaB51hjgGw/exec';
     window.SINGLE_USER_NAME = '태태';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,12 @@
 
     <section id="writeView" class="diary-view active">
       <div class="date-card"><span>오늘</span><strong id="todayLabel">날짜 확인 중...</strong></div>
-      <div class="prompt-card"><span>💛</span><div><strong>오늘 고마웠던 일은 무엇인가요?</strong><p>작은 일도 좋아요. 천천히 떠올려 봐요.</p></div></div>
-      <label class="writing-card" for="diaryContent"><textarea id="diaryContent" maxlength="1000" placeholder="예: 오늘 친구가 모르는 문제를 친절하게 알려줘서 고마웠어요..."></textarea><span id="characterCount">0 / 30자 이상</span></label>
+      <p>한 칸만 써도 좋아요.</p>
+      <label class="writing-card"><strong>오늘 제일 고마웠던 일은?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
+      <label class="writing-card"><strong>오늘 나를 도와준 사람은?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
+      <label class="writing-card"><strong>오늘 나를 웃게 한 건?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
+      <label class="writing-card"><strong>오늘 내가 누군가를 도와준 일은?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
+      <label class="writing-card"><strong>더 쓰고 싶은 이야기가 있나요? (선택)</strong><textarea maxlength="1000" rows="3" data-answer></textarea></label>
       <button id="saveDiaryBtn" class="primary-btn" disabled>감사일기 저장하기</button>
       <p id="saveStatus" class="status" aria-live="polite"></p>
     </section>
@@ -38,6 +42,6 @@
     </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="DiaryScript.js?v=20261109-2"></script>
+  <script src="DiaryScript.js?v=20261211-2"></script>
 </body>
 </html>

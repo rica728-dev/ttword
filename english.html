@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>태태스터디 · 영어</title>
   <script>
-    window.GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzj1X11zer5_R6xQtY6G6RoskvM7COsXpXoh5KefYJshYWV_ca465kMN1h5KAFaN5Jk7w/exec';
+    window.GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw7UDQYh1EORiOzDsC3W4NsObZF-wlaNGrvsV4AGl1PPR-guMvVdaC6buMVhaB51hjgGw/exec';
     window.SINGLE_USER_NAME = '태태';
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +65,7 @@
       <div class="top"><button id="studyHomeBtn" class="back-btn">← 홈</button><p id="studyProgress" class="progress-pill"></p></div>
       <p class="study-label">소리 내어 따라 읽어 봐요</p>
       <div class="card study-card"><button id="studySpeakBtn" class="speaker-btn" aria-label="단어 다시 듣기">🔊</button><div id="studyWord" class="word"></div><div id="studyMeaning" class="meaning"></div></div>
-      <div class="button-row"><button id="pauseBtn" class="secondary">⏸ 잠깐 멈춤</button><button id="resumeBtn" class="hidden">▶ 계속하기</button><button id="studyQuizBtn">퀴즈 풀기 ⭐</button></div>
+      <div class="button-row"><button id="studyNextBtn">다음 단어</button><button id="pauseBtn" class="secondary">⏸ 잠깐 멈춤</button><button id="resumeBtn" class="hidden">▶ 자동 넘김</button><button id="studyQuizBtn">퀴즈 풀기 ⭐</button></div>
     </section>
 
     <section id="quizSettingScreen" class="screen">
@@ -79,6 +79,7 @@
         <button type="button" class="quiz-type-btn" data-type="word-block"><span>🔠</span><strong>글자 블록 맞추기</strong></button>
         <button type="button" class="quiz-type-btn sentence-type" data-type="sentence-building"><span>💬</span><strong>문장 만들기</strong></button>
         <button type="button" class="quiz-type-btn random-type" data-type="random"><span>🎲</span><strong>골고루 풀기</strong></button>
+        <button type="button" class="quiz-type-btn" data-type="exam"><span>🏁</span><strong>실전 시험</strong></button>
         <button type="button" class="quiz-type-btn" data-type="rain-game"><span>🌧️</span><strong>단어비 게임</strong></button>
       </div>
     </section>
@@ -91,6 +92,7 @@
     <section id="rainScreen" class="screen rain-screen">
       <div class="rain-hud"><button id="rainHomeBtn" type="button">← EXIT</button><span id="rainScore">SCORE 0000</span><span id="rainLives">LIFE ♥♥♥</span></div>
       <div class="rain-prompt"><small id="rainDirection">KOREAN → ENGLISH</small><strong id="rainPrompt">READY?</strong></div>
+<label><input type="checkbox" id="slowRain" checked> 천천히 내려오기</label>
       <div id="rainField" class="rain-field"><div class="rain-ground"></div></div>
       <p id="rainMessage" class="rain-message">정답 단어가 바닥에 닿기 전에 눌러요!</p><p class="rain-help">오답을 누르면 LIFE가 줄어요 · 총 10문제</p>
     </section>
@@ -101,9 +103,9 @@
 
     <section id="minuteScreen" class="screen"><div class="top"><button id="minuteHomeBtn" class="back-btn">← 홈</button></div><div class="section-heading"><span>⏱️</span><h1>놀이 시간 쓰기</h1></div><div class="summary-box"><p id="minuteDetailText"></p></div><div class="panel"><label for="useMinuteInput">몇 분을 쓸까요?</label><div class="input-row"><input id="useMinuteInput" type="number" min="1" inputmode="numeric" placeholder="예: 10"><button id="useMinuteBtn" class="compact-btn">신청</button></div></div><div class="summary-box request-box"><h2>최근 신청</h2><div class="request-header"><span>날짜</span><span>시간</span><span>상태</span></div><div id="minuteRequestList" class="request-list">최근 신청이 없어요.</div></div></section>
 
-    <section id="adminScreen" class="screen"><div class="top"><button id="adminHomeBtn" class="back-btn">← 홈</button></div><div class="section-heading"><span>🔐</span><h1>관리자</h1></div><div class="panel"><label for="adminPasswordInput">관리자 비밀번호</label><input id="adminPasswordInput" type="password" placeholder="비밀번호 입력"><button id="adminLoginBtn">신청 내역 불러오기</button></div><div class="summary-box request-box"><h2>대기 신청</h2><p id="adminStatusText">비밀번호를 입력해 주세요.</p><div id="adminRequestList" class="admin-request-list"></div></div></section>
+    <section id="adminScreen" class="screen"><div class="top"><button id="adminHomeBtn" class="back-btn">← 홈</button></div><div class="section-heading"><span>🔐</span><h1>관리자</h1></div><div class="panel"><p><a id="materialRegister" target="_blank" rel="noopener">학습 자료 등록</a> · <a href="https://docs.google.com/spreadsheets/d/12Gvr9L_4JS70lYyRkbfsRhsm-8cWdxeUR2gJ7DVf8MQ/edit">영어 시트</a> · <a href="https://docs.google.com/spreadsheets/d/19eQKVzuzjLwoojCBAEQIecyUrYfssy3iSXuucT_h5eA/edit">한글 시트</a></p><script>document.getElementById("materialRegister").href=window.GAS_WEB_APP_URL+"?page=register";</script><label for="adminPasswordInput">관리자 비밀번호</label><input id="adminPasswordInput" type="password" placeholder="비밀번호 입력"><button id="adminLoginBtn">신청 내역 불러오기</button></div><div class="summary-box request-box"><h2>대기 신청</h2><p id="adminStatusText">비밀번호를 입력해 주세요.</p><div id="adminRequestList" class="admin-request-list"></div></div></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script>fetch('Script.html?v=20261109-7').then(r=>r.text()).then(html=>{const s=document.createElement('script');s.textContent=html.replace(/^\s*<script[^>]*>\s*/i,'').replace(/\s*<\/script>\s*$/i,'');document.body.appendChild(s);});</script>
+  <script>fetch('Script.html?v=20261211-1').then(r=>r.text()).then(html=>{const s=document.createElement('script');s.textContent=html.replace(/^\s*<script[^>]*>\s*/i,'').replace(/\s*<\/script>\s*$/i,'');document.body.appendChild(s);});</script>
 </body>
 </html>
