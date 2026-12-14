@@ -1295,9 +1295,13 @@
     return 'pending';
   }
 
+  let verifiedAdminPassword = '';
   let adminAttempt = 0;
   function lockAdmin() {
     adminAttempt++;
+    verifiedAdminPassword = '';
+    document.getElementById('adminLoginPanel').style.display = '';
+    document.getElementById('adminApprovalPanel').style.display = 'none';
     const panel = document.getElementById('adminMaterials');
     panel.hidden = true;
     panel.style.display = 'none';
@@ -1322,6 +1326,10 @@
         if (attempt !== adminAttempt || !adminScreen.classList.contains('active')) return;
         const panel = document.getElementById('adminMaterials');
         document.getElementById('materialRegister').href = GAS_WEB_APP_URL + '?page=register';
+        verifiedAdminPassword = password;
+        adminPasswordInput.value = '';
+        document.getElementById('adminLoginPanel').style.display = 'none';
+        document.getElementById('adminApprovalPanel').style.display = '';
         panel.hidden = false;
         panel.style.display = '';
         renderAdminRequests(requests);
@@ -1378,7 +1386,7 @@
   }
 
   function processAdminRequest(requestId, status) {
-    const password = adminPasswordInput.value.trim();
+    const password = verifiedAdminPassword;
 
     if (!password) {
       alert('관리자 비밀번호를 입력해주세요.');
