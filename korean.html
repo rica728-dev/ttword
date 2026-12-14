@@ -14,26 +14,63 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="KoreanStyle.css?v=20261210-5">
-</head>
+<style>.study-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e1daef}.study-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:4px;padding:0 6px;border:1px solid #e1daef;border-radius:12px;background:#fff;color:#4836a6;text-decoration:none;font:600 14px system-ui;white-space:nowrap}.study-nav span{display:grid;place-items:center;width:18px;height:20px;border-radius:5px;background:#f1ecfa;font-size:13px}.study-nav a:last-child{margin-inline-start:auto}</style><style>.end-practice{display:block;margin:16px auto 0;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#535669;font:600 14px system-ui}</style><style>#wrongModeBtn[hidden]{display:none}</style><style>
+body{background:#f8fbf4}
+.study-nav a,.subject-card,.menu-card,.quiz-type-btn,.writing-card,.question-card,.sentence-card,.study-card,.status-card,.entry-preview{border:2px solid #dbe5d5;box-shadow:0 3px 0 #ccd9c7}
+.study-nav a:active,.subject-card:active,.menu-card:active,.quiz-type-btn:active{transform:translateY(2px);box-shadow:none}
+.primary-action,.primary-btn,#openPlay,#sendPlay:enabled,#studyNextBtn,#readDoneBtn:enabled{background:#357b21;color:white;border:0;border-radius:16px;min-height:48px;box-shadow:0 4px 0 #245618;font-weight:800}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #245ab5;outline-offset:3px}
+</style><style>.reading-top progress{flex:1;min-width:32px;height:14px;accent-color:#4a9532;margin-right:10px}</style><style>.block-row{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:8px}.block-row:first-child{background:#f0f5ed;border-radius:12px}.block-row button{min-width:44px;min-height:44px;border:1px solid #b7cbae;border-radius:10px;background:white;font:inherit}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}</style><style>#wrongItems{padding:0;list-style:none}#wrongItems li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;padding:10px 14px;border-radius:14px;margin:8px 0}#wrongItems button{min-height:44px;min-width:64px}#wrongListScreen [hidden]{display:none}</style><style id="study-layout">
+main:is(.app,.korean-app,.dashboard,.diary-app){max-width:520px;padding-inline:16px}
+main .study-nav{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap}
+main .study-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:5px;padding:0 7px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:#315541;font:700 14px system-ui;text-decoration:none}
+main .study-nav span{display:inline;background:transparent}
+main .study-nav a:last-child{margin-inline-start:auto}
+main .study-nav a:focus-visible,button:focus-visible{outline:3px solid #245ab5;outline-offset:2px}
+main :is(.mode-grid,.action-grid,.quiz-type-buttons){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main :is(.mode-grid,.action-grid)>button{min-width:0;min-height:100px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;border-radius:18px}
+main [hidden]{display:none!important}
+main :is(.end-practice,#studyHomeBtn,#quizHomeBtn,#reviewHomeBtn,#rainHomeBtn){display:block;width:fit-content;min-height:44px;margin:12px auto 0;padding:8px 16px;border:0;border-radius:12px;background:transparent;color:#4d6055;font:700 15px system-ui;box-shadow:none}
+main .rain-screen #rainHomeBtn{color:#8ad9f2}
+main :is(.primary-action,.primary-btn,#studyNextBtn,#readDoneBtn,#adminLoginBtn){width:100%;min-height:48px;border:0;border-radius:15px;background:#357525;color:white;font-weight:800}
+main :is(.primary-action,.primary-btn,#readDoneBtn):disabled{background:#e5ebe3;color:#586551;box-shadow:none}
+</style></head>
 <body>
-  <main class="korean-app"><nav aria-label="관리자 메뉴" style="display:flex;justify-content:flex-end"><a href="english.html?screen=admin" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 14px system-ui;color:#4836a6;text-decoration:none">⚙ 관리자</a></nav>
+  <main class="korean-app"><nav aria-label="주 메뉴" class="study-nav"><a href="index.html" aria-label="태태스터디 홈"><span aria-hidden="true">🏠</span>홈</a><a href="english.html"><span aria-hidden="true">🔤</span>영어</a><a href="diary.html"><span aria-hidden="true">🌼</span>감사일기</a><a href="english.html?screen=admin"><span aria-hidden="true">⚙</span>관리자</a></nav>
     <section id="homeScreen" class="screen active">
-      <header class="hero"><a class="home-link" href="index.html">홈</a><div class="mascot">가</div><div><p>보고, 듣고, 소리 내어 읽어요</p><h1>한글 받아쓰기</h1></div></header>
+      <header class="hero"><div class="mascot">가</div><div><p>보고, 듣고, 소리 내어 읽어요</p><h1>한글 받아쓰기</h1></div></header>
       <section id="planCard" class="plan-card"><div><small>🎯 이번 시험 준비</small><strong id="planDays">불러오는 중</strong></div><h2 id="planName">학습 계획을 확인하고 있어요</h2><p id="planRange">잠시만 기다려 주세요.</p></section>
       <section class="lesson-card"><label for="lessonSelect">연습할 차시</label><select id="lessonSelect" disabled><option>불러오는 중...</option></select></section>
       <section class="progress-card"><div><span>오늘 읽은 문장</span><strong id="todayProgress">0문장</strong></div><div class="progress-track"><span id="progressBar"></span></div></section>
       <div class="mode-grid" aria-label="한글 학습 방법">
         <button id="startReadingBtn" class="menu-card" data-mode="reading" disabled><span>📖</span><strong>문장 익히기</strong></button>
-        <button class="menu-card" data-mode="choice" disabled><span>⭕</span><strong>맞춤법 고르기</strong></button>
-        <button class="menu-card" data-mode="fix" disabled><span>🧩</span><strong>소리 듣고 빈칸 맞추기</strong></button>
+        <button class="menu-card" data-mode="quiz" disabled><span>⭐</span><strong>퀴즈 도전</strong></button>
         <button class="menu-card exam" data-mode="exam" disabled><span>🏁</span><strong>실전 시험</strong></button>
-        <button id="wrongModeBtn" class="menu-card wrong" data-mode="wrong" disabled><span>🔁</span><strong>틀린 문장 <b id="wrongCount">0</b></strong></button>
+        <button id="wrongModeBtn" class="menu-card wrong" data-mode="review" disabled><span>🔁</span><strong>다시 보기 <b id="wrongCount">0</b></strong></button>
       </div>
       <p id="homeStatus" class="status" aria-live="polite"></p>
     </section>
 
+    <section id="wrongListScreen" class="screen">
+      <button id="wrongListHome" class="exam-close" type="button">← 한글 첫 화면</button>
+      <h1>틀린 말 다시 보기</h1>
+      <p id="wrongListStatus"></p>
+      <ul id="wrongItems"></ul>
+      <button id="wrongPractice" class="primary-action" type="button">빈칸으로 연습하기</button>
+      <button id="wrongExam" class="end-practice" type="button">종이에 다시 시험 보기</button>
+    </section>
+    <section id="quizMenuScreen" class="screen">
+      <button id="quizMenuBack" class="exam-close" type="button">← 한글 첫 화면</button>
+      <h1>어떤 퀴즈를 풀까요?</h1>
+      <div class="mode-grid">
+        <button class="menu-card" data-mode="mixed"><span>🎲</span><strong>골고루 풀기</strong></button>
+        <button class="menu-card" data-mode="choice" disabled><span>⭕</span><strong>맞춤법 고르기</strong></button>
+        <button class="menu-card" data-mode="fix" disabled><span>🧩</span><strong>소리 듣고 빈칸 맞추기</strong></button>
+        <button class="menu-card" data-mode="blocks"><span>🔠</span><strong>블록 맞추기</strong></button>
+      </div>
+    </section>
     <section id="examStartScreen" class="screen exam-start-screen">
-      <button id="examStartHomeBtn" class="exam-close" type="button">한글 홈으로</button>
+      <button id="examStartHomeBtn" class="exam-close" type="button">한글 첫 화면</button>
       <div class="exam-start-icon">🏁</div>
       <h1>실전시험 준비됐나요?</h1>
       <div class="exam-rules">
@@ -47,15 +84,15 @@
     </section>
 
     <section id="examReviewScreen" class="screen">
-      <div class="reading-top"><button id="reviewHomeBtn" type="button">나중에 하기</button><strong>정답 확인</strong></div>
+      <div class="reading-top"><strong>정답 확인</strong></div>
       <div class="review-heading"><span>📝</span><div><h2>내가 쓴 답을 채점해요</h2><p>받침과 띄어쓰기도 살펴보고 눌러요.</p></div></div>
       <div id="examAnswerList" class="exam-answer-list"></div>
       <div class="review-score"><span>채점한 문제</span><strong id="reviewProgress">0 / 10</strong></div>
       <button id="saveExamGradeBtn" class="primary-action" type="button" disabled>채점 완료</button>
-    </section>
+    <button id="reviewHomeBtn" type="button">나중에 하기</button></section>
 
     <section id="practiceScreen" class="screen">
-      <div class="reading-top"><button id="practiceHomeBtn" type="button">그만하기</button><strong id="practiceProgress">1 / 10</strong></div>
+      <div class="reading-top"><progress id="practiceMeter" aria-label="학습 진행"></progress><strong id="practiceProgress">1 / 10</strong></div>
       <div class="mode-title"><span id="practiceModeIcon">⭕</span><div><small>한글 연습</small><h2 id="practiceModeTitle">맞춤법 고르기</h2></div></div>
       <article class="question-card">
         <button id="practiceListenBtn" class="sound-only" type="button">🔊 문장 듣기</button>
@@ -66,10 +103,11 @@
       </article>
       <button id="submitAnswerBtn" class="primary-action" type="button">정답 확인</button>
       <button id="nextQuestionBtn" class="primary-action" type="button" hidden>다음 문제</button>
+      <button id="practiceHomeBtn" class="end-practice" type="button">그만하기</button>
     </section>
 
     <section id="readingScreen" class="screen">
-      <div class="reading-top"><button id="readingHomeBtn" type="button">그만하기</button><strong id="readingProgress">1 / 10</strong></div>
+      <div class="reading-top"><progress id="readingMeter" aria-label="학습 진행"></progress><strong id="readingProgress">1 / 10</strong></div>
       <article class="sentence-card">
         <p id="sentenceText" class="sentence-text"></p>
         <button id="listenBtn" class="listen-btn" type="button">🔊 들어보기</button>
@@ -77,11 +115,12 @@
       <section id="focusCard" class="focus-card"><small>오늘의 맞춤법</small><strong id="focusText"></strong><p id="explanationText"></p></section>
       <div id="readingGuide" class="reading-guide" aria-live="polite">먼저 문장을 들어 보세요.</div>
       <div class="reading-actions"><button id="listenAgainBtn" class="secondary" type="button">한 번 더 듣기</button><button id="readDoneBtn" type="button" disabled>읽었어요</button></div>
+      <button id="readingHomeBtn" class="end-practice" type="button">그만하기</button>
     </section>
 
-    <section id="completeScreen" class="screen complete-screen"><div id="completeIcon">🎉</div><h1 id="completeTitle">학습 완료!</h1><p id="completeText"></p><button id="completeWrongBtn" type="button" hidden>틀린 문장 다시 풀기</button><button id="completeHomeBtn" type="button">한글 홈으로</button></section>
+    <section id="completeScreen" class="screen complete-screen"><div id="completeIcon">🎉</div><h1 id="completeTitle">학습 완료!</h1><p id="completeText"></p><button id="completeWrongBtn" type="button" hidden>틀린 문장 다시 풀기</button><button id="completeHomeBtn" type="button">한글 첫 화면</button></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="KoreanScript.js?v=20261211-reading"></script>
+  <script src="KoreanScript.js?v=20261214-review"></script>
 </body>
 </html>

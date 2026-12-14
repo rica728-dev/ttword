@@ -15,15 +15,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="DiaryStyle.css?v=20261109-1">
   <style>.delete-btn{width:100%;min-height:50px;margin-top:10px;border:2px solid #f2b8c8;border-radius:16px;background:#fff;color:#b23f63;font-weight:800}.delete-btn:disabled{opacity:.55}</style>
-</head>
+<style>.study-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e1daef}.study-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:4px;padding:0 6px;border:1px solid #e1daef;border-radius:12px;background:#fff;color:#4836a6;text-decoration:none;font:600 14px system-ui;white-space:nowrap}.study-nav span{display:grid;place-items:center;width:18px;height:20px;border-radius:5px;background:#f1ecfa;font-size:13px}.study-nav a:last-child{margin-inline-start:auto}</style><style>
+body{background:#f8fbf4}
+.study-nav a,.subject-card,.menu-card,.quiz-type-btn,.writing-card,.question-card,.sentence-card,.study-card,.status-card,.entry-preview{border:2px solid #dbe5d5;box-shadow:0 3px 0 #ccd9c7}
+.study-nav a:active,.subject-card:active,.menu-card:active,.quiz-type-btn:active{transform:translateY(2px);box-shadow:none}
+.primary-action,.primary-btn,#openPlay,#sendPlay:enabled,#studyNextBtn,#readDoneBtn:enabled{background:#357b21;color:white;border:0;border-radius:16px;min-height:48px;box-shadow:0 4px 0 #245618;font-weight:800}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #245ab5;outline-offset:3px}
+</style><style id="study-layout">
+main:is(.app,.korean-app,.dashboard,.diary-app){max-width:520px;padding-inline:16px}
+main .study-nav{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap}
+main .study-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:5px;padding:0 7px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:#315541;font:700 14px system-ui;text-decoration:none}
+main .study-nav span{display:inline;background:transparent}
+main .study-nav a:last-child{margin-inline-start:auto}
+main .study-nav a:focus-visible,button:focus-visible{outline:3px solid #245ab5;outline-offset:2px}
+main :is(.mode-grid,.action-grid,.quiz-type-buttons){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main :is(.mode-grid,.action-grid)>button{min-width:0;min-height:100px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;border-radius:18px}
+main [hidden]{display:none!important}
+main :is(.end-practice,#studyHomeBtn,#quizHomeBtn,#reviewHomeBtn,#rainHomeBtn){display:block;width:fit-content;min-height:44px;margin:12px auto 0;padding:8px 16px;border:0;border-radius:12px;background:transparent;color:#4d6055;font:700 15px system-ui;box-shadow:none}
+main .rain-screen #rainHomeBtn{color:#8ad9f2}
+main :is(.primary-action,.primary-btn,#studyNextBtn,#readDoneBtn,#adminLoginBtn){width:100%;min-height:48px;border:0;border-radius:15px;background:#357525;color:white;font-weight:800}
+main :is(.primary-action,.primary-btn,#readDoneBtn):disabled{background:#e5ebe3;color:#586551;box-shadow:none}
+</style></head>
 <body>
-  <main class="diary-app"><nav aria-label="관리자 메뉴" style="display:flex;justify-content:flex-end"><a href="english.html?screen=admin" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 14px system-ui;color:#4836a6;text-decoration:none">⚙ 관리자</a></nav>
-    <header class="diary-header"><a href="index.html" aria-label="대시보드로 돌아가기">← 홈</a><div><p>태태스터디</p><h1>🌼 감사일기</h1></div></header>
+  <main class="diary-app"><nav aria-label="주 메뉴" class="study-nav"><a href="index.html" aria-label="태태스터디 홈"><span aria-hidden="true">🏠</span>홈</a><a href="english.html"><span aria-hidden="true">🔤</span>영어</a><a href="korean.html"><span aria-hidden="true">가</span>한글</a><a href="english.html?screen=admin"><span aria-hidden="true">⚙</span>관리자</a></nav>
+    <header class="diary-header"><div><p>태태스터디</p><h1>🌼 감사일기</h1></div></header>
     <nav class="diary-tabs" aria-label="감사일기 메뉴"><button class="active" data-view="write">오늘 쓰기</button><button data-view="calendar">지난 일기</button></nav>
 
     <section id="writeView" class="diary-view active">
       <div class="date-card"><span>오늘</span><strong id="todayLabel">날짜 확인 중...</strong></div>
-      <p>한 칸만 써도 좋아요.</p>
+      <p>한 칸만 써도 저장할 수 있어요.</p>
       <label class="writing-card"><strong>오늘 제일 고마웠던 일은?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
       <label class="writing-card"><strong>오늘 나를 도와준 사람은?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
       <label class="writing-card"><strong>오늘 나를 웃게 한 건?</strong><input data-answer maxlength="60" style="width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid #ccc;border-radius:10px"> </label>
@@ -42,6 +62,6 @@
     </section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="DiaryScript.js?v=20261211-2"></script>
+  <script src="DiaryScript.js?v=20261214-prompts"></script>
 </body>
 </html>

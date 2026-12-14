@@ -2,22 +2,14 @@
   const detail = document.getElementById('examDetail');
   detail.textContent = '';
   const plans = [['영어', data.plan], ['한글', data.koreanPlan]].filter(([, plan]) => plan);
-  document.getElementById('examStatus').textContent = plans.length ? '시험 ' + plans.length + '개' : '학습 계획';
-  for (const [subject, plan] of plans) {
-    const line = document.createElement('span');
-    line.style.display = 'block';
-    const when = plan.daysLeft === 0 ? '오늘 시험' : plan.daysLeft > 0 ? 'D-' + plan.daysLeft : plan.testDate;
-    line.textContent = [subject, (plan.lessons || []).join(', '), when].filter(Boolean).join(' · ');
-    detail.appendChild(line);
-    if (subject === '영어' && plan.dailyGoalCount) {
-      const goal = document.createElement('span');
-      goal.style.display = 'block';
-      goal.textContent = '오늘 ' + (plan.todayCorrect || 0) + '/' + plan.dailyGoalCount + '단어';
-      detail.appendChild(goal);
-    }
+  document.getElementById('examStatus').textContent = '시험 준비: ' + plans.length + '개';
+  for (const [subject] of plans) {
+    const start = document.createElement('a');
+    start.href = (subject === '영어' ? 'english.html' : 'korean.html') + '?start=plan';
+    start.textContent = subject;
+    detail.appendChild(start);
   }
   if (data.koreanPlanUnavailable) detail.append('한글 일정을 불러오지 못했어요.');
-  else if (!plans.length) detail.textContent = '예정된 시험이 없어요.';
 }
 const el = id => document.getElementById(id);
 let remaining = 0, selected = 0, pending = 0, busy = false, version = 0, reading = false;
@@ -42,7 +34,6 @@ function updatePlay(data) {
   pending = Number(data.summary.pendingMinute) || 0;
   if (selected > remaining) selected = 0;
   el('playtimeStatus').textContent = remaining + '분';
-  el('playtimeDetail').textContent = '지금 신청할 수 있어요';
   const latest = (data.requests || [])[0];
   const lines = [];
   if (pending) lines.push(pending + '분 신청했어요. 부모님 대답을 기다려요.');
@@ -67,6 +58,10 @@ el('openPlay').onclick = () => {
   el('openPlay').setAttribute('aria-expanded',String(!el('playForm').hidden));
   if (!el('playForm').hidden) refreshPlay();
 };
+if (location.hash === '#playForm') {
+  el('playForm').hidden = false;
+  el('openPlay').setAttribute('aria-expanded','true');
+}
 el('sendPlay').onclick = async () => {
   if (busy || !selected || selected > remaining) return;
   busy = true; version++; choices();
@@ -90,9 +85,5 @@ function render(data){const a=data.attendance||{},s=data.summary||{};renderExamP
   render(data);
   if (Array.isArray(data.requests)) updatePlay(data);
   else refreshPlay();
-  for (const [subject, plan] of [['english',data.plan],['korean',data.koreanPlan]]) {
-    const label=document.querySelector('.subject-card.'+subject+' small');
-    if(plan) label.textContent=plan.lessons.join(', ')+' · '+(plan.daysLeft?'D-'+plan.daysLeft:'오늘 시험');
-  }
   try { sessionStorage.setItem('tt-dashboard', JSON.stringify({day:new Date().toLocaleDateString(),data})); } catch {}
 }).catch(e=>{document.getElementById('dashboardError').textContent=e.message;refreshPlay()})})();
